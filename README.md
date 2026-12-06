@@ -1,15 +1,35 @@
 <div align="center">
 
-<img src="docs/relay-hero.svg" alt="gpu-relay: you send a job, a friend presses Enter, it runs on their GPU, results come back" width="100%">
+<img src="docs/relay-hero.svg" alt="Terminal window titled gpu-relay replaying a session: gpu-relay friends, then gpu-relay send asks ravi, who accepts, the project uploads, epochs stream back and result files are saved" width="100%">
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](gpu_relay.py)
-[![Dependencies](https://img.shields.io/badge/dependencies-none-34d399?style=for-the-badge)](gpu_relay.py)
-[![Platforms](https://img.shields.io/badge/Windows_%C2%B7_macOS_%C2%B7_Linux-0d1117?style=for-the-badge)](#1-install)
-[![License](https://img.shields.io/github/license/chananagarv95-netizen/gpu-relay?style=for-the-badge&color=22d3ee)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.9%2B-50fa7b?style=flat-square&labelColor=282a36)](gpu_relay.py)
+[![Dependencies](https://img.shields.io/badge/dependencies-none-8be9fd?style=flat-square&labelColor=282a36)](gpu_relay.py)
+[![Platforms](https://img.shields.io/badge/Windows_%C2%B7_macOS_%C2%B7_Linux-ff79c6?style=flat-square&labelColor=282a36)](#-1-install)
+[![License](https://img.shields.io/github/license/chananagarv95-netizen/gpu-relay?style=flat-square&color=f1fa8c&labelColor=282a36)](LICENSE)
 
 </div>
 
-## The 20-second version
+## $ gpu-relay --about
+
+**Why it exists:** a laptop that is too weak to train models, a free GPU quota that ran out, and a friend whose gaming laptop sits idle. Nothing runs unless the owner says yes.
+
+```
+  you (sender)                    friends on your private Tailscale network
+  ┌──────────┐   1. ask (who + exact command)   ┌──────────────────────────┐
+  │          │ ───────────────────────────────▶ │ ravi   online  [ Enter ] │ first Enter wins
+  │ gpu-relay│                                  │ aman   busy              │ (no answer in
+  │   send   │                                  │ kunal  offline           │  3 min = no)
+  │          │   2. upload the project folder   └─────────────┬────────────┘
+  │          │ ──────────────────────────────────────────────▶│
+  │          │   3. output streams back live    ┌─────────────▼────────────┐
+  │          │ ◀──────────────────────────────  │ runs it on their GPU     │
+  │          │   4. result files come back      │ (friend presses Enter)   │
+  │          │ ◀──────────────────────────────  └──────────────────────────┘
+  └──────────┘
+```
+
+<details>
+<summary>$ same flow as a sequence diagram</summary>
 
 ```mermaid
 sequenceDiagram
@@ -25,14 +45,14 @@ sequenceDiagram
   F-->>Y: Sends result files back
 ```
 
-**Why it exists:** a laptop that is too weak to train models, a free GPU quota that ran out, and a friend whose gaming laptop sits idle. Nothing runs unless the owner says yes.
+</details>
 
 ---
 
 **Run your project on a friend's GPU laptop, or on a whole computer lab.** Keep a list of friends. When you send a job, every friend who is online and free gets a request on their screen. **The first to press Enter runs it**, and the request disappears for everyone else. Training output streams to you live. When it finishes, that friend presses Enter again and the result files land in your project folder.
 
 - **Platforms:** Windows, macOS and Linux, for both sending and sharing a GPU.
-- **Lab mode:** on PCs you have permission to use, jobs run automatically in the background, many at once, with a live dashboard. See [section 5](#5-lab-pcs-automatic-mode).
+- **Lab mode:** on PCs you have permission to use, jobs run automatically in the background, many at once, with a live dashboard. See [section 5](#-5-lab-pcs-automatic-mode).
 - **Size:** one Python file, no dependencies beyond Python itself.
 - **Safety:**
   - Nothing runs without the owner pressing Enter.
@@ -57,7 +77,7 @@ Job 20261101-231500-ab12 on ravi exited with code 0. 3 result file(s) saved to m
 
 ---
 
-## 1. Install
+## $ 1. Install
 
 Pick the section for your computer. **Senders** only need steps A, B and C. **Friends sharing a GPU** also need step D.
 
@@ -145,7 +165,7 @@ For NVIDIA GPUs, install PyTorch using the selector on pytorch.org.
 
 ---
 
-## 2. Connect with Tailscale (once per friend)
+## $ 2. Connect with Tailscale (once per friend)
 
 1. Everyone installs Tailscale and signs in (step A above).
 2. Each friend shares their laptop with you: open **login.tailscale.com/admin/machines** → click their laptop → **Share** → enter your email → you accept the invite.
@@ -153,7 +173,7 @@ For NVIDIA GPUs, install PyTorch using the selector on pytorch.org.
 
 ---
 
-## 3. Use it
+## $ 3. Use it
 
 ### Friend sharing a GPU
 ```
@@ -192,7 +212,7 @@ Save outputs such as checkpoints, plots and logs into the project folder. Every 
 
 ---
 
-## 4. Update everything
+## $ 4. Update everything
 
 ### Windows
 ```bat
@@ -224,7 +244,7 @@ Check your version with `gpu-relay --version`. Without internet, install a `.whl
 
 ---
 
-## 5. Lab PCs (automatic mode)
+## $ 5. Lab PCs (automatic mode)
 
 For computers you have **permission** to use, such as college lab PCs. Nobody has to press Enter. Each PC runs one job at a time in the background, and you follow everything from a live dashboard on your Mac.
 
@@ -327,7 +347,7 @@ The worker's own log is `C:\gpu-relay\worker.log`.
 
 ---
 
-## Notes
+## $ Notes
 - **What's uploaded:** the project folder, except `.git`, `node_modules`, `__pycache__`, `.venv`/`venv` and `relay-results`. It goes only to the friend who accepted.
 - **What comes back:** only files the job created or changed, saved in `relay-results/<job-id>/`.
 - **The command:**
@@ -341,5 +361,5 @@ The worker's own log is `C:\gpu-relay\worker.log`.
 - **Building the install file (maintainer):** `python3 -m pip wheel . --no-deps -w dist` creates `dist/gpu_relay-<version>-py3-none-any.whl`. Bump `version` in `pyproject.toml` and `__version__` in `gpu_relay.py` first.
 - **Tests:** `python3 test_relay.py` (friends, Enter-to-approve) and `python3 test_lab.py` (lab mode: batch, time limit, shut-down PC, resume, Ctrl+C) run workers and a sender on one machine.
 
-## License
+## $ cat LICENSE
 MIT

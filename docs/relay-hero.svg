@@ -1,74 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-label="gpu-relay: you send a job, a friend presses Enter, it runs on their GPU, results come back">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#101a2e"/></linearGradient>
-  <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#8da2c0" fill-opacity=".18"/></pattern>
-  <linearGradient id="gpu" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient>
-  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-  <clipPath id="r"><rect width="1200" height="500" rx="22"/></clipPath>
-</defs>
-<style>
-  .t{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
-  .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-  .ttl{font-size:60px;font-weight:800;fill:#fff}
-  .sub{font-size:22px;fill:#9fb3cf}
-  .nm{font-size:22px;font-weight:700;fill:#fff}
-  .sm{font-size:15px;fill:#9fb3cf}
-  .bx{fill:#111a2b;stroke:#2c3e5c;stroke-width:2}
-</style>
-<g clip-path="url(#r)">
-  <rect width="1200" height="500" fill="url(#bg)"/><rect width="1200" height="500" fill="url(#dots)"/>
-  <text x="70" y="86" class="t ttl">gpu-relay</text>
-  <text x="72" y="122" class="t sub">Borrow a friend's GPU. They press Enter. Results come back.</text>
-
-  <!-- links -->
-  <g fill="none" stroke-width="2.5">
-    <path d="M300 280 C 560 280 560 185 820 185" stroke="#22d3ee" stroke-opacity=".55" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" values="0;-26" dur="1.2s" repeatCount="indefinite"/></path>
-    <path d="M300 280 C 560 280 560 295 820 295" stroke="#475569" stroke-opacity=".6" stroke-dasharray="3 9"/>
-    <path d="M300 280 C 560 280 560 405 820 405" stroke="#475569" stroke-opacity=".35" stroke-dasharray="3 9"/>
-  </g>
-
-  <!-- sender -->
-  <rect x="70" y="215" width="230" height="130" rx="16" class="bx"/>
-  <rect x="86" y="231" width="198" height="72" rx="8" fill="#0a1220" stroke="#2c3e5c"/>
-  <text x="98" y="256" class="m" font-size="14" fill="#34d399">$ gpu-relay send .</text>
-  <text x="98" y="278" class="m" font-size="15" fill="#9fb3cf">  "python train.py"</text>
-  <text x="185" y="326" class="t nm" text-anchor="middle">you</text>
-
-  <!-- friends -->
-  <g>
-    <rect id="rv" x="820" y="140" width="310" height="90" rx="16" class="bx"/>
-    <rect x="820" y="140" width="310" height="90" rx="16" fill="none" stroke="#34d399" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;0;1;1;1;1;0;0" keyTimes="0;.25;.34;.36;.5;.8;.9;.95;1" dur="10s" repeatCount="indefinite"/></rect>
-    <circle cx="850" cy="168" r="7" fill="#34d399"/><text x="868" y="175" class="t nm">ravi</text><text x="1112" y="175" class="t sm" text-anchor="end">online · RTX 3050</text>
-    <!-- prompt then status -->
-    <text x="850" y="212" class="m" font-size="16" fill="#fbbf24">Run this job? Enter = yes
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.2;.22;.34;.35;1" dur="10s" repeatCount="indefinite"/></text>
-    <text x="850" y="212" class="m" font-size="16" fill="#34d399">accepted ✓  running on GPU
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.35;.36;.8;.82;1" dur="10s" repeatCount="indefinite"/></text>
-    <rect x="850" y="218" width="250" height="6" rx="3" fill="#1e293b"/>
-    <rect x="850" y="218" width="0" height="6" rx="3" fill="url(#gpu)"><animate attributeName="width" values="0;0;0;250;250;0" keyTimes="0;.5;.5;.8;.95;1" dur="10s" repeatCount="indefinite"/></rect>
-  </g>
-  <rect x="820" y="250" width="310" height="90" rx="16" class="bx"/>
-  <circle cx="850" cy="278" r="7" fill="#f59e0b"/><text x="868" y="285" class="t nm">aman</text><text x="1112" y="285" class="t sm" text-anchor="end">busy</text>
-  <text x="850" y="322" class="m" font-size="15" fill="#64748b">skipped: already running a job</text>
-  <rect x="820" y="360" width="310" height="90" rx="16" class="bx" opacity=".6"/>
-  <circle cx="850" cy="388" r="7" fill="#64748b"/><text x="868" y="395" class="t nm" fill-opacity=".6">kunal</text><text x="1112" y="395" class="t sm" text-anchor="end">offline</text>
-  <text x="850" y="432" class="m" font-size="15" fill="#475569">skipped: not reachable</text>
-
-  <!-- packets: request, upload, results -->
-  <g>
-    <circle r="9" fill="#22d3ee" filter="url(#gl)" opacity="0"><animateMotion dur="10s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.08;.22;1" path="M300 280 C 560 280 560 185 820 185"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.08;.1;.22;.23;1" dur="10s" repeatCount="indefinite"/></circle>
-    <circle r="6" fill="#fff" opacity="0"><animateMotion dur="10s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.08;.22;1" path="M300 280 C 560 280 560 185 820 185"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.08;.1;.22;.23;1" dur="10s" repeatCount="indefinite"/></circle>
-    <g opacity="0"><rect x="-26" y="-12" width="52" height="24" rx="6" fill="#3b82f6"/><text y="5" class="m" font-size="13" fill="#fff" text-anchor="middle">12 MB</text>
-      <animateMotion dur="10s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.37;.5;1" path="M300 280 C 560 280 560 185 820 185"/>
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.37;.39;.5;.51;1" dur="10s" repeatCount="indefinite"/></g>
-    <g opacity="0"><rect x="-34" y="-12" width="68" height="24" rx="6" fill="#10b981"/><text y="5" class="m" font-size="13" fill="#04251a" text-anchor="middle">3 files</text>
-      <animateMotion dur="10s" repeatCount="indefinite" keyPoints="1;1;0;0" keyTimes="0;.82;.96;1" path="M300 280 C 560 280 560 185 820 185"/>
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.82;.84;.96;.97;1" dur="10s" repeatCount="indefinite"/></g>
-  </g>
-
-  <!-- step captions -->
-  <g class="t" font-size="17" fill="#cbd5e1" text-anchor="middle">
-    <text x="560" y="478">1 ask  ·  2 Enter  ·  3 upload and run  ·  4 results back
-      <animate attributeName="fill-opacity" values=".55;1;.55" dur="3s" repeatCount="indefinite"/></text>
-  </g>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 584" width="1200" height="584" role="img" aria-label="Terminal window titled gpu-relay replaying a session: gpu-relay friends lists ravi online, aman busy, kunal offline; then gpu-relay send asks ravi, who accepts, the project uploads, epochs stream back and result files are saved.">
+<defs><clipPath id="c0"><rect x="44" y="94" height="27" width="0"><animate attributeName="width" values="0;0;186.4;186.4;0" keyTimes="0;0.0619;0.1026;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c1"><rect x="44" y="121" height="27" width="0"><animate attributeName="width" values="0;0;791.2;791.2;0" keyTimes="0;0.1264;0.1383;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c2"><rect x="44" y="148" height="27" width="0"><animate attributeName="width" values="0;0;791.2;791.2;0" keyTimes="0;0.1479;0.1598;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c3"><rect x="44" y="175" height="27" width="0"><animate attributeName="width" values="0;0;397.6;397.6;0" keyTimes="0;0.1693;0.1812;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c5"><rect x="44" y="229" height="27" width="0"><animate attributeName="width" values="0;0;570.4;570.4;0" keyTimes="0;0.2288;0.3552;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c6"><rect x="44" y="256" height="27" width="0"><animate attributeName="width" values="0;0;119.2;119.2;0" keyTimes="0;0.3886;0.4005;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c7"><rect x="44" y="283" height="27" width="0"><animate attributeName="width" values="0;0;157.6;157.6;0" keyTimes="0;0.4100;0.4219;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c8"><rect x="44" y="310" height="27" width="0"><animate attributeName="width" values="0;0;724.0;724.0;0" keyTimes="0;0.4552;0.4671;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c9"><rect x="44" y="337" height="27" width="0"><animate attributeName="width" values="0;0;839.2;839.2;0" keyTimes="0;0.5290;0.5410;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c10"><rect x="44" y="364" height="27" width="0"><animate attributeName="width" values="0;0;167.2;167.2;0" keyTimes="0;0.5886;0.6005;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c11"><rect x="44" y="391" height="27" width="0"><animate attributeName="width" values="0;0;32.8;32.8;0" keyTimes="0;0.6386;0.6505;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c12"><rect x="44" y="418" height="27" width="0"><animate attributeName="width" values="0;0;503.2;503.2;0" keyTimes="0;0.6981;0.7100;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c13"><rect x="44" y="445" height="27" width="0"><animate attributeName="width" values="0;0;685.6;685.6;0" keyTimes="0;0.7243;0.7362;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c15"><rect x="44" y="499" height="27" width="0"><animate attributeName="width" values="0;0;23.2;23.2;0" keyTimes="0;0.7790;0.7814;0.9714;1" dur="21.0s" repeatCount="indefinite"/></rect></clipPath>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:16px}.t{font-size:14px}</style></defs>
+<rect width="1200" height="584" rx="14" fill="#282a36"/>
+<path d="M0 14a14 14 0 0 1 14-14h1172a14 14 0 0 1 14 14v34H0z" fill="#21222c"/>
+<line x1="0" y1="48" x2="1200" y2="48" stroke="#44475a"/>
+<circle cx="28" cy="24" r="7" fill="#ff5555"/><circle cx="52" cy="24" r="7" fill="#f1fa8c"/><circle cx="76" cy="24" r="7" fill="#50fa7b"/>
+<text class="t" x="600.0" y="29" text-anchor="middle" fill="#6272a4">gpu-relay</text>
+<text x="44" y="112" clip-path="url(#c0)" xml:space="preserve"><tspan fill="#50fa7b">$&#160;</tspan><tspan fill="#f8f8f2">gpu-relay&#160;friends</tspan></text><text x="44" y="139" clip-path="url(#c1)" xml:space="preserve"><tspan fill="#8be9fd">&#160;&#160;ravi&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#50fa7b">online&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#f8f8f2">Windows,&#160;NVIDIA&#160;GeForce&#160;RTX&#160;3050&#160;Laptop&#160;GPU,&#160;4096&#160;MiB</tspan></text><text x="44" y="166" clip-path="url(#c2)" xml:space="preserve"><tspan fill="#8be9fd">&#160;&#160;aman&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#f1fa8c">busy&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#f8f8f2">Windows,&#160;NVIDIA&#160;GeForce&#160;RTX&#160;4060&#160;Laptop&#160;GPU,&#160;8192&#160;MiB</tspan></text><text x="44" y="193" clip-path="url(#c3)" xml:space="preserve"><tspan fill="#8be9fd">&#160;&#160;kunal&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#6272a4">offline&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#6272a4">kunal-laptop</tspan></text><text x="44" y="247" clip-path="url(#c5)" xml:space="preserve"><tspan fill="#50fa7b">$&#160;</tspan><tspan fill="#f8f8f2">gpu-relay&#160;send&#160;./my-project&#160;</tspan><tspan fill="#ff79c6">"python&#160;train.py&#160;--epochs&#160;10"</tspan></text><text x="44" y="274" clip-path="url(#c6)" xml:space="preserve"><tspan fill="#8be9fd">&#160;&#160;aman:&#160;</tspan><tspan fill="#f1fa8c">busy</tspan></text><text x="44" y="301" clip-path="url(#c7)" xml:space="preserve"><tspan fill="#8be9fd">&#160;&#160;kunal:&#160;</tspan><tspan fill="#6272a4">offline</tspan></text><text x="44" y="328" clip-path="url(#c8)" xml:space="preserve"><tspan fill="#f8f8f2">Asking&#160;</tspan><tspan fill="#8be9fd">ravi</tspan><tspan fill="#f8f8f2">&#160;to&#160;run&#160;"python&#160;train.py&#160;--epochs&#160;10"&#160;on&#160;my-project&#160;(12.4&#160;MB)...</tspan></text><text x="44" y="355" clip-path="url(#c9)" xml:space="preserve"><tspan fill="#8be9fd">ravi</tspan><tspan fill="#50fa7b">&#160;accepted.&#160;</tspan><tspan fill="#f8f8f2">Uploading&#160;and&#160;running&#160;on&#160;NVIDIA&#160;GeForce&#160;RTX&#160;3050&#160;Laptop&#160;GPU,&#160;4096&#160;MiB...</tspan></text><text x="44" y="382" clip-path="url(#c10)" xml:space="preserve"><tspan fill="#f1fa8c">epoch&#160;1&#160;loss&#160;0.91</tspan></text><text x="44" y="409" clip-path="url(#c11)" xml:space="preserve"><tspan fill="#6272a4">...</tspan></text><text x="44" y="436" clip-path="url(#c12)" xml:space="preserve"><tspan fill="#50fa7b">Job&#160;20261101-231500-ab12&#160;on&#160;ravi&#160;exited&#160;with&#160;code&#160;0.</tspan></text><text x="44" y="463" clip-path="url(#c13)" xml:space="preserve"><tspan fill="#8be9fd">3&#160;result&#160;file(s)&#160;saved&#160;to&#160;my-project/relay-results/20261101-231500-ab12</tspan></text><text x="44" y="517" clip-path="url(#c15)" xml:space="preserve"><tspan fill="#50fa7b">$&#160;</tspan></text>
+<rect width="9.6" height="19" fill="#50fa7b" opacity="0.9" x="44" y="0"><animate attributeName="x" values="44.0;44.0;226.4;44.0;831.2;44.0;831.2;44.0;437.6;44.0;610.4;44.0;159.2;44.0;197.6;44.0;764.0;44.0;879.2;44.0;207.2;44.0;72.8;44.0;543.2;44.0;725.6;44.0;63.2;63.2;44.0;44.0" keyTimes="0.0000;0.0619;0.1026;0.1264;0.1383;0.1479;0.1598;0.1693;0.1812;0.2288;0.3552;0.3886;0.4005;0.4100;0.4219;0.4552;0.4671;0.5290;0.5410;0.5886;0.6005;0.6386;0.6505;0.6981;0.7100;0.7243;0.7362;0.7790;0.7814;0.9714;0.9738;1.0000" dur="21.0s" repeatCount="indefinite"/><animate attributeName="y" calcMode="discrete" values="97.0;97.0;97.0;124.0;124.0;151.0;151.0;178.0;178.0;232.0;232.0;259.0;259.0;286.0;286.0;313.0;313.0;340.0;340.0;367.0;367.0;394.0;394.0;421.0;421.0;448.0;448.0;502.0;502.0;502.0;97.0;97.0" keyTimes="0.0000;0.0619;0.1026;0.1264;0.1383;0.1479;0.1598;0.1693;0.1812;0.2288;0.3552;0.3886;0.4005;0.4100;0.4219;0.4552;0.4671;0.5290;0.5410;0.5886;0.6005;0.6386;0.6505;0.6981;0.7100;0.7243;0.7362;0.7790;0.7814;0.9714;0.9738;1.0000" dur="21.0s" repeatCount="indefinite"/><animate attributeName="opacity" calcMode="discrete" values="0.95;0.05" keyTimes="0;0.5" dur="1.0s" repeatCount="indefinite" additive="replace"/></rect>
+</svg>
