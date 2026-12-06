@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-label="gpu-relay: you send a job, a friend presses Enter, it runs on their GPU, results come back">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#101a2e"/></linearGradient>
+  <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#8da2c0" fill-opacity=".18"/></pattern>
+  <linearGradient id="gpu" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+  <clipPath id="r"><rect width="1200" height="500" rx="22"/></clipPath>
+</defs>
+<style>
+  .t{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+  .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .ttl{font-size:60px;font-weight:800;fill:#fff}
+  .sub{font-size:22px;fill:#9fb3cf}
+  .nm{font-size:22px;font-weight:700;fill:#fff}
+  .sm{font-size:15px;fill:#9fb3cf}
+  .bx{fill:#111a2b;stroke:#2c3e5c;stroke-width:2}
+</style>
+<g clip-path="url(#r)">
+  <rect width="1200" height="500" fill="url(#bg)"/><rect width="1200" height="500" fill="url(#dots)"/>
+  <text x="70" y="86" class="t ttl">gpu-relay</text>
+  <text x="72" y="122" class="t sub">Borrow a friend's GPU. They press Enter. Results come back.</text>
+
+  <!-- links -->
+  <g fill="none" stroke-width="2.5">
+    <path d="M300 280 C 560 280 560 185 820 185" stroke="#22d3ee" stroke-opacity=".55" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" values="0;-26" dur="1.2s" repeatCount="indefinite"/></path>
+    <path d="M300 280 C 560 280 560 295 820 295" stroke="#475569" stroke-opacity=".6" stroke-dasharray="3 9"/>
+    <path d="M300 280 C 560 280 560 405 820 405" stroke="#475569" stroke-opacity=".35" stroke-dasharray="3 9"/>
+  </g>
+
+  <!-- sender -->
+  <rect x="70" y="215" width="230" height="130" rx="16" class="bx"/>
+  <rect x="86" y="231" width="198" height="72" rx="8" fill="#0a1220" stroke="#2c3e5c"/>
+  <text x="98" y="256" class="m" font-size="14" fill="#34d399">$ gpu-relay send .</text>
+  <text x="98" y="278" class="m" font-size="15" fill="#9fb3cf">  "python train.py"</text>
+  <text x="185" y="326" class="t nm" text-anchor="middle">you</text>
+
+  <!-- friends -->
+  <g>
+    <rect id="rv" x="820" y="140" width="310" height="90" rx="16" class="bx"/>
+    <rect x="820" y="140" width="310" height="90" rx="16" fill="none" stroke="#34d399" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;0;1;1;1;1;0;0" keyTimes="0;.25;.34;.36;.5;.8;.9;.95;1" dur="10s" repeatCount="indefinite"/></rect>
+    <circle cx="850" cy="168" r="7" fill="#34d399"/><text x="868" y="175" class="t nm">ravi</text><text x="1112" y="175" class="t sm" text-anchor="end">online · RTX 3050</text>
+    <!-- prompt then status -->
+    <text x="850" y="212" class="m" font-size="16" fill="#fbbf24">Run this job? Enter = yes
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.2;.22;.34;.35;1" dur="10s" repeatCount="indefinite"/></text>
+    <text x="850" y="212" class="m" font-size="16" fill="#34d399">accepted ✓  running on GPU
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.35;.36;.8;.82;1" dur="10s" repeatCount="indefinite"/></text>
+    <rect x="850" y="218" width="250" height="6" rx="3" fill="#1e293b"/>
+    <rect x="850" y="218" width="0" height="6" rx="3" fill="url(#gpu)"><animate attributeName="width" values="0;0;0;250;250;0" keyTimes="0;.5;.5;.8;.95;1" dur="10s" repeatCount="indefinite"/></rect>
+  </g>
+  <rect x="820" y="250" width="310" height="90" rx="16" class="bx"/>
+  <circle cx="850" cy="278" r="7" fill="#f59e0b"/><text x="868" y="285" class="t nm">aman</text><text x="1112" y="285" class="t sm" text-anchor="end">busy</text>
+  <text x="850" y="322" class="m" font-size="15" fill="#64748b">skipped: already running a job</text>
+  <rect x="820" y="360" width="310" height="90" rx="16" class="bx" opacity=".6"/>
+  <circle cx="850" cy="388" r="7" fill="#64748b"/><text x="868" y="395" class="t nm" fill-opacity=".6">kunal</text><text x="1112" y="395" class="t sm" text-anchor="end">offline</text>
+  <text x="850" y="432" class="m" font-size="15" fill="#475569">skipped: not reachable</text>
+
+  <!-- packets: request, upload, results -->
+  <g>
+    <circle r="9" fill="#22d3ee" filter="url(#gl)" opacity="0"><animateMotion dur="10s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.08;.22;1" path="M300 280 C 560 280 560 185 820 185"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.08;.1;.22;.23;1" dur="10s" repeatCount="indefinite"/></circle>
+    <circle r="6" fill="#fff" opacity="0"><animateMotion dur="10s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.08;.22;1" path="M300 280 C 560 280 560 185 820 185"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.08;.1;.22;.23;1" dur="10s" repeatCount="indefinite"/></circle>
+    <g opacity="0"><rect x="-26" y="-12" width="52" height="24" rx="6" fill="#3b82f6"/><text y="5" class="m" font-size="13" fill="#fff" text-anchor="middle">12 MB</text>
+      <animateMotion dur="10s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.37;.5;1" path="M300 280 C 560 280 560 185 820 185"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.37;.39;.5;.51;1" dur="10s" repeatCount="indefinite"/></g>
+    <g opacity="0"><rect x="-34" y="-12" width="68" height="24" rx="6" fill="#10b981"/><text y="5" class="m" font-size="13" fill="#04251a" text-anchor="middle">3 files</text>
+      <animateMotion dur="10s" repeatCount="indefinite" keyPoints="1;1;0;0" keyTimes="0;.82;.96;1" path="M300 280 C 560 280 560 185 820 185"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.82;.84;.96;.97;1" dur="10s" repeatCount="indefinite"/></g>
+  </g>
+
+  <!-- step captions -->
+  <g class="t" font-size="17" fill="#cbd5e1" text-anchor="middle">
+    <text x="560" y="478">1 ask  ·  2 Enter  ·  3 upload and run  ·  4 results back
+      <animate attributeName="fill-opacity" values=".55;1;.55" dur="3s" repeatCount="indefinite"/></text>
+  </g>
+</g></svg>

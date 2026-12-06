@@ -1,4 +1,33 @@
-# gpu-relay
+<div align="center">
+
+<img src="docs/relay-hero.svg" alt="gpu-relay: you send a job, a friend presses Enter, it runs on their GPU, results come back" width="100%">
+
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](gpu_relay.py)
+[![Dependencies](https://img.shields.io/badge/dependencies-none-34d399?style=for-the-badge)](gpu_relay.py)
+[![Platforms](https://img.shields.io/badge/Windows_%C2%B7_macOS_%C2%B7_Linux-0d1117?style=for-the-badge)](#1-install)
+[![License](https://img.shields.io/github/license/chananagarv95-netizen/gpu-relay?style=for-the-badge&color=22d3ee)](LICENSE)
+
+</div>
+
+## The 20-second version
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Y as You
+  participant F as Friend with a GPU
+  Y->>F: gpu-relay send ./project "python train.py"
+  Note over F: Sees who asked and the exact command
+  F-->>Y: Presses Enter (no answer in 3 min = no)
+  Y->>F: Uploads the project folder
+  F->>F: Runs it on their GPU
+  F-->>Y: Streams the output live
+  F-->>Y: Sends result files back
+```
+
+**Why it exists:** a laptop that is too weak to train models, a free GPU quota that ran out, and a friend whose gaming laptop sits idle. Nothing runs unless the owner says yes.
+
+---
 
 **Run your project on a friend's GPU laptop, or on a whole computer lab.** Keep a list of friends. When you send a job, every friend who is online and free gets a request on their screen. **The first to press Enter runs it**, and the request disappears for everyone else. Training output streams to you live. When it finishes, that friend presses Enter again and the result files land in your project folder.
 
