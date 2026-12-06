@@ -4,7 +4,7 @@
 
 [![Python](https://img.shields.io/badge/python-3.9%2B-50fa7b?style=flat-square&labelColor=282a36)](gpu_relay.py)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-8be9fd?style=flat-square&labelColor=282a36)](gpu_relay.py)
-[![Platforms](https://img.shields.io/badge/Windows_%C2%B7_macOS_%C2%B7_Linux-ff79c6?style=flat-square&labelColor=282a36)](#-1-install)
+[![Platforms](https://img.shields.io/badge/platform-Windows_%C2%B7_macOS_%C2%B7_Linux-ff79c6?style=flat-square&labelColor=282a36)](#-1-install)
 [![License](https://img.shields.io/github/license/chananagarv95-netizen/gpu-relay?style=flat-square&color=f1fa8c&labelColor=282a36)](LICENSE)
 
 </div>
@@ -13,20 +13,7 @@
 
 **Why it exists:** a laptop that is too weak to train models, a free GPU quota that ran out, and a friend whose gaming laptop sits idle. Nothing runs unless the owner says yes.
 
-```
-  you (sender)                    friends on your private Tailscale network
-  ┌──────────┐   1. ask (who + exact command)   ┌──────────────────────────┐
-  │          │ ───────────────────────────────▶ │ ravi   online  [ Enter ] │ first Enter wins
-  │ gpu-relay│                                  │ aman   busy              │ (no answer in
-  │   send   │                                  │ kunal  offline           │  3 min = no)
-  │          │   2. upload the project folder   └─────────────┬────────────┘
-  │          │ ──────────────────────────────────────────────▶│
-  │          │   3. output streams back live    ┌─────────────▼────────────┐
-  │          │ ◀──────────────────────────────  │ runs it on their GPU     │
-  │          │   4. result files come back      │ (friend presses Enter)   │
-  │          │ ◀──────────────────────────────  └──────────────────────────┘
-  └──────────┘
-```
+<img src="docs/relay-flow.svg" alt="Flow: 1 ask a friend who presses Enter, 2 upload the project, 3 output streams back live, 4 result files come back" width="100%">
 
 <details>
 <summary>$ same flow as a sequence diagram</summary>
